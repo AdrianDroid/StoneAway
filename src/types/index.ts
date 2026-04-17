@@ -24,3 +24,13 @@ export type Drink = Omit<DrinkData, "date"> & {
   cup?: Cup;
   date: dayjs.Dayjs;
 };
+
+export type Settings = {
+  dailyTargetAmount: number;
+  dayStartHour: number;
+  dayEndHour: number;
+  quickAddAmounts: number[];
+  reminderEnabled: boolean;
+  reminderIntervalMinutes: number;
+  vibrationEnabled: boolean;
+};

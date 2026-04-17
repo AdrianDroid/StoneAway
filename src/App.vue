@@ -293,7 +293,7 @@ const navigateToDate = (date: dayjs.Dayjs) => {
       <div
         class="text-center mb-10 text-[1.65rem] font-black italic leading-none"
       >
-        woah!
+        StoneAway!
       </div>
     </div>
 
@@ -487,6 +487,17 @@ const navigateToDate = (date: dayjs.Dayjs) => {
         class="rounded-xl bg-indigo-300 dark:bg-indigo-600 text-black dark:text-white w-14 flex flex-col items-center justify-center"
       >
         <PlusIcon class="h-7 w-7 stroke-[2.5px]" />
+      </button>
+    </div>
+
+    <div v-if="settings.quickAddAmounts?.length" class="flex gap-2 flex-wrap mt-3">
+      <button
+        v-for="amount in settings.quickAddAmounts"
+        :key="amount"
+        @click="addDrink({ amount, contentId: newDrinkData.contentId } as any)"
+        class="px-3 py-1.5 bg-gray-200 dark:bg-gray-800 rounded-lg text-sm font-medium hover:bg-indigo-200 dark:hover:bg-indigo-700"
+      >
+        +{{ amount }} ml
       </button>
     </div>
 
